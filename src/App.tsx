@@ -5,6 +5,7 @@ import { assets, categoryLabels, countries, countryLabels, experiences, featured
 import { addPurchase, demoMemberId, makeInitialState, placesLeft, registerMember, requestRedemption, transitionRedemption, wallet, type ClubState, type Member, type RedemptionStatus } from './domain';
 import { createRouteNavigation, routePath } from './navigation';
 import MarketsSection from './MarketsSection';
+import { Pause, Play } from 'lucide-react';
 import { clubCopy } from './data/club-copy';
 import { ExperienceCategories, GraceProTeam, JoinClubSection, MemberBenefitsSummary } from './ClubSections';
 import { catalogueCountryFromRoute, graceMarkets } from './market-routing';
@@ -129,7 +130,13 @@ function ExperienceCard({ experience, index = 0, detailed = false }: { experienc
 }
 function BrandStrip() {
   const { t } = useClub();
-  return <section className="brand-strip" aria-label={t('Our brands', 'Nossas marcas')}><div className="container"><span>{t('ONE CLUB. THE BRANDS YOU KNOW.', 'UM CLUBE. AS MARCAS QUE VOCÊ CONHECE.')}</span><strong className="brand-brae">BRAÉ</strong><strong className="brand-sorbie">Dr. Sorbie<small>PROFESSIONAL</small></strong><strong className="brand-tempting">tempting<small>PROFESSIONAL</small></strong><span className="grace-brand">grace<span>pro</span></span></div></section>;
+  const [paused, setPaused] = useState(false);
+  const brands = <><li className="brand-item"><strong className="brand-brae">BRAÉ</strong></li><li className="brand-item"><strong className="brand-sorbie">Dr. Sorbie<small>PROFESSIONAL</small></strong></li><li className="brand-item"><strong className="brand-tempting">tempting<small>PROFESSIONAL</small></strong></li><li className="brand-item"><span className="grace-brand">grace<span>pro</span></span></li></>;
+  return <section className="brand-strip" aria-label={t('Our brands', 'Nossas marcas')}><div className="container brand-strip-inner" data-paused={paused}>
+    <span className="brand-strip-label">{t('ONE CLUB. THE BRANDS YOU KNOW.', 'UM CLUBE. AS MARCAS QUE VOCÊ CONHECE.')}</span>
+    <div className="brand-marquee"><div className="brand-marquee-track"><ul className="brand-marquee-group" role="list">{brands}</ul><ul className="brand-marquee-group" aria-hidden="true">{brands}</ul></div></div>
+    <button className="brand-motion-toggle" onClick={() => setPaused(value => !value)} aria-label={paused ? t('Resume brand animation', 'Retomar animação das marcas') : t('Pause brand animation', 'Pausar animação das marcas')} title={paused ? t('Resume animation', 'Retomar animação') : t('Pause animation', 'Pausar animação')}>{paused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}</button>
+  </div></section>;
 }
 function Home() {
   const { t, lang } = useClub();

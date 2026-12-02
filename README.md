@@ -23,6 +23,8 @@ O site inicia em inglês. O seletor EN/PT traduz a navegação, páginas, formul
 
 ## Navegação e mobile
 
+A faixa de marcas desliza continuamente em um ciclo suave, com botão para pausar ou retomar e pausa ao passar o mouse sobre os logos. No celular, a faixa mantém rolagem contínua sem ampliar a largura da página. Com movimento reduzido ativado no dispositivo, todas as marcas aparecem em uma grade estática.
+
 As mudanças de página usam transição de saída e entrada quando a View Transitions API está disponível. Os demais navegadores recebem uma entrada suave por CSS. A preferência de movimento reduzido desativa as animações. Links, histórico e âncoras continuam funcionando sem depender da animação; cliques rápidos mantêm o destino mais recente.
 
 O menu compacto atende telas de até 960 px, fecha ao selecionar uma página, clicar fora ou pressionar Escape, e mantém os atalhos de acesso e cadastro. Em telas de até 600 px, os cards e os formulários usam uma coluna. Controles de toque têm pelo menos 44 px e campos mobile usam fonte de 16 px. Tabelas e navegação interna possuem rolagem horizontal própria, e o botão de sair está disponível no mobile.

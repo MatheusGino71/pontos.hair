@@ -185,6 +185,35 @@ label{font-size:.84rem;font-weight:500}form label{display:flex;flex-direction:co
   .document-join .button{width:100%}
 }
 
+/* Two equal logo groups make one continuous, seamless loop. */
+.brand-strip>.brand-strip-inner{display:grid;grid-template-columns:170px minmax(0,1fr) 44px;gap:28px}
+.brand-strip>.brand-strip-inner>.brand-strip-label{width:auto;max-width:170px;text-align:left;font-size:.75rem;line-height:1.7}
+.brand-marquee{min-width:0;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+.brand-marquee-track{display:flex;width:max-content;animation:brand-scroll 28s linear infinite;will-change:transform}
+.brand-marquee-group{display:flex;align-items:center;flex-shrink:0;list-style:none;padding:0;margin:0}
+.brand-item{display:flex;align-items:center;justify-content:center;width:clamp(180px,18vw,280px);min-height:64px;padding-inline:20px}
+.brand-motion-toggle{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;color:var(--green);transition:background 180ms ease}
+.brand-motion-toggle:hover{background:var(--lime)}
+.brand-strip-inner[data-paused="true"] .brand-marquee-track{animation-play-state:paused}
+@media(hover:hover){.brand-marquee:hover .brand-marquee-track{animation-play-state:paused}}
+@keyframes brand-scroll{to{transform:translateX(-50%)}}
+@media(max-width:760px){
+  .brand-strip>.brand-strip-inner{grid-template-columns:minmax(0,1fr) 44px;gap:16px}
+  .brand-strip>.brand-strip-inner>.brand-strip-label{grid-column:1/-1;max-width:none;text-align:center;font-size:.75rem}
+  .brand-item{width:190px;padding-inline:24px}
+  .brand-item .brand-brae,.brand-item .brand-sorbie,.brand-item .brand-tempting,.brand-item .grace-brand{font-size:1.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .brand-strip>.brand-strip-inner{grid-template-columns:minmax(0,1fr);gap:24px}
+  .brand-strip>.brand-strip-inner>.brand-strip-label{max-width:none;text-align:center}
+  .brand-marquee{overflow:visible;mask-image:none}
+  .brand-marquee-track{display:block;width:100%;animation:none;transform:none;will-change:auto}
+  .brand-marquee-group{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .brand-item{width:auto;padding:0;min-width:0}
+  .brand-marquee-group[aria-hidden="true"],.brand-motion-toggle{display:none}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:760px){.brand-marquee-group{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* Page changes leave the masthead in place and animate only the content. */
 :root{view-transition-name:none}
 .route-content{view-transition-name:route-content;min-width:0}
