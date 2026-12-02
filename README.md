@@ -1,0 +1,63 @@
+# Hair Beauty Club
+
+Site e protótipo navegável da Grace Pro, implementado com React, TypeScript e Vite.
+
+## Executar
+
+Requer Node.js 22.16 ou superior.
+
+```sh
+npm install
+npm run dev
+```
+
+No PowerShell com scripts bloqueados, use `npm.cmd` no lugar de `npm`.
+
+```sh
+npm test
+npm run build
+npm run preview
+```
+
+O site inicia em inglês. O seletor EN/PT traduz a navegação, páginas, formulários, estados e mensagens.
+
+## Explorar o protótipo
+
+- Página inicial: `/#/`
+- Catálogo e filtros: `/#/experiences`
+- Recompensa confirmada: `/#/experience/hair-trendy`
+- Cadastro individual: `/#/join`
+- Acesso e conta demonstrativa: `/#/login`
+- Área do profissional: `/#/dashboard`
+- Console demonstrativo da equipe: `/#/admin`
+- Informações e redefinição dos dados: `/#/prototype`
+
+A opção **Explore with a demo account** abre um perfil fictício com 4.800 pontos manuais. Novos perfis começam com zero pontos. No console, escolha um profissional e registre uma compra com referência única, valor, moeda e quantidade explícita de pontos. Não há conversão automática.
+
+Solicitar Hair Trendy reserva 2.400 pontos e uma das três vagas. A aprovação confirma o consumo sem um segundo desconto; recusa ou cancelamento da solicitação pendente libera pontos e vaga. Não é possível enviar solicitações ativas duplicadas para a mesma recompensa nem ultrapassar saldo ou capacidade.
+
+## Escopo e decisões
+
+Esta entrega é um protótipo de interface com persistência local (`localStorage`), sem backend, autenticação real, envio de e-mail, integrações ou reservas reais. O console é deliberadamente aberto para demonstrar o trabalho da equipe. Use dados fictícios. A persistência é individual por navegador e endereço do site.
+
+Confirmado: cadastro aberto e individual, compras lançadas manualmente, inglês e português, aprovação de resgates com reserva de pontos/vaga, Hair Trendy por 2.400 pontos e três vagas na primeira edição.
+
+Pendente: conversão e validade de pontos, elegibilidade e liberação, datas e catálogo definitivo, preços das demais experiências, representantes e seus contatos. As 2.330 contas do briefing não foram importadas nem exibidas como estatística.
+
+As demais experiências são prévias editoriais, com datas e preços em aberto. HAIR.LAB é citado na página de benefícios; não há card com imagem substituta, porque nenhuma imagem específica foi fornecida. As capas Hair Trendy ilustram a publicação, e o benefício descrito é uma matéria patrocinada no **site**, conforme o briefing.
+
+## Imagens
+
+Todos os 26 arquivos das oito pastas originais estão integrados às galerias das respectivas experiências. `public/images/inventory.json` relaciona cada original à sua versão no site. As imagens possuem variantes responsivas e carregamento tardio, preservando os originais na pasta superior `images`.
+
+Para gerar novamente os arquivos a partir da pasta original:
+
+```sh
+npm run assets
+```
+
+O projeto já inclui os arquivos processados, portanto este comando não é necessário para executar ou compilar uma cópia independente.
+
+## Próxima etapa de produto
+
+Ao evoluir para produção: implementar identidade e autorização no servidor, banco de dados, razão de pontos transacional, controle de concorrência de vagas, trilha de auditoria e integração das compras. As validações deste protótipo são destinadas à demonstração e não representam segurança de produção.

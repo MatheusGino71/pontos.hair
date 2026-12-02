@@ -1,0 +1,158 @@
+[
+  {
+    "source": "Candlelight Warsaw/IMG_6385.JPG",
+    "output": "/images/candlelight-1.webp",
+    "width": 1408,
+    "height": 3050
+  },
+  {
+    "source": "Dieslley Braz/Capa.webp",
+    "output": "/images/dieslley-1.webp",
+    "width": 3240,
+    "height": 4323
+  },
+  {
+    "source": "Dieslley Braz/18FA8EF9-7BFC-486F-9EE8-AD8FC3D19399.WEBP",
+    "output": "/images/dieslley-2.webp",
+    "width": 3240,
+    "height": 4326
+  },
+  {
+    "source": "Dieslley Braz/333C2EFD-A196-492C-91C5-E835B2E1DA09.WEBP",
+    "output": "/images/dieslley-3.webp",
+    "width": 3240,
+    "height": 4326
+  },
+  {
+    "source": "Dieslley Braz/D98C0997-1E19-4D9A-8D11-C284BFDEAF95.WEBP",
+    "output": "/images/dieslley-4.webp",
+    "width": 3240,
+    "height": 4326
+  },
+  {
+    "source": "Dieslley Braz/E8B575F2-4488-4AA3-80FF-027A79478B44.WEBP",
+    "output": "/images/dieslley-5.webp",
+    "width": 3240,
+    "height": 4326
+  },
+  {
+    "source": "Dieslley Braz/EE6F9B6F-0797-4F35-8E15-5C7883FE71BF.WEBP",
+    "output": "/images/dieslley-6.webp",
+    "width": 3240,
+    "height": 4323
+  },
+  {
+    "source": "Dieslley Braz/FBB30396-5C71-4AE1-95EF-3A197C12EFDE.WEBP",
+    "output": "/images/dieslley-7.webp",
+    "width": 3240,
+    "height": 4326
+  },
+  {
+    "source": "Durim/CAPA.WEBP",
+    "output": "/images/durim-1.webp",
+    "width": 3240,
+    "height": 4320
+  },
+  {
+    "source": "Durim/0D2DF5E0-D016-4C74-B1E2-F6547173DD06.WEBP",
+    "output": "/images/durim-2.webp",
+    "width": 3240,
+    "height": 4317
+  },
+  {
+    "source": "Durim/14AEE86F-975A-4430-ADE0-2C8AD4009830.WEBP",
+    "output": "/images/durim-3.webp",
+    "width": 3240,
+    "height": 4320
+  },
+  {
+    "source": "Durim/3ABED30A-4D00-4362-9A4B-B37AE1074B57.WEBP",
+    "output": "/images/durim-4.webp",
+    "width": 3240,
+    "height": 4317
+  },
+  {
+    "source": "Durim/540190CF-C974-45B0-AB7A-B53E3A552A01.WEBP",
+    "output": "/images/durim-5.webp",
+    "width": 3240,
+    "height": 4317
+  },
+  {
+    "source": "Durim/580659B3-818E-46C7-97BA-104860235DEF.WEBP",
+    "output": "/images/durim-6.webp",
+    "width": 3240,
+    "height": 4323
+  },
+  {
+    "source": "Durim/5AEFF799-16C7-47D0-B720-64269E96A810.WEBP",
+    "output": "/images/durim-7.webp",
+    "width": 3240,
+    "height": 4320
+  },
+  {
+    "source": "Durim/9169C73D-F65B-491F-82F0-CD0C9F15796E.WEBP",
+    "output": "/images/durim-8.webp",
+    "width": 3240,
+    "height": 4320
+  },
+  {
+    "source": "Durim/999FC2C4-14BB-419F-AB9A-CFB940C0D8FA.WEBP",
+    "output": "/images/durim-9.webp",
+    "width": 3240,
+    "height": 4323
+  },
+  {
+    "source": "Durim/E1F7CB61-F080-46FE-898E-6D0B080F94EE.WEBP",
+    "output": "/images/durim-10.webp",
+    "width": 3240,
+    "height": 4320
+  },
+  {
+    "source": "Hair Trendy/Hair Trendy 2.jpg",
+    "output": "/images/hair-trendy-1.webp",
+    "width": 659,
+    "height": 498
+  },
+  {
+    "source": "Hair Trendy/Hair Trendy.jpg",
+    "output": "/images/hair-trendy-2.webp",
+    "width": 659,
+    "height": 509
+  },
+  {
+    "source": "Marcos Veríssimo/48B4BA5C-A6E3-4F4C-ADE5-0285593AA125.JPG",
+    "output": "/images/marcos-1.webp",
+    "width": 3264,
+    "height": 3264
+  },
+  {
+    "source": "Produção de Conteúdo/copy_B54F336B-6FC7-4EDC-84E9-C2CDDE01F766 2.JPEG",
+    "output": "/images/content-1.webp",
+    "width": 720,
+    "height": 1280
+  },
+  {
+    "source": "Slovak Theatre/IMG_6386.JPG",
+    "output": "/images/theatre-1.webp",
+    "width": 588,
+    "height": 441
+  },
+  {
+    "source": "Your Own Scent/IMG_6381.AVIF",
+    "output": "/images/scent-1.webp",
+    "width": 540,
+    "height": 720
+  },
+  {
+    "source": "Your Own Scent/IMG_6382.AVIF",
+    "output": "/images/scent-2.webp",
+    "width": 540,
+    "height": 720
+  },
+  {
+    "source": "Your Own Scent/IMG_6383.AVIF",
+    "output": "/images/scent-3.webp",
+    "width": 540,
+    "height": 720
+  }
+]

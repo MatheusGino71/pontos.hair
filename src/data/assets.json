@@ -1,0 +1,44 @@
+{
+  "candlelight": [
+    "/images/candlelight-1.webp"
+  ],
+  "dieslley": [
+    "/images/dieslley-1.webp",
+    "/images/dieslley-2.webp",
+    "/images/dieslley-3.webp",
+    "/images/dieslley-4.webp",
+    "/images/dieslley-5.webp",
+    "/images/dieslley-6.webp",
+    "/images/dieslley-7.webp"
+  ],
+  "durim": [
+    "/images/durim-1.webp",
+    "/images/durim-2.webp",
+    "/images/durim-3.webp",
+    "/images/durim-4.webp",
+    "/images/durim-5.webp",
+    "/images/durim-6.webp",
+    "/images/durim-7.webp",
+    "/images/durim-8.webp",
+    "/images/durim-9.webp",
+    "/images/durim-10.webp"
+  ],
+  "hair-trendy": [
+    "/images/hair-trendy-1.webp",
+    "/images/hair-trendy-2.webp"
+  ],
+  "marcos": [
+    "/images/marcos-1.webp"
+  ],
+  "content": [
+    "/images/content-1.webp"
+  ],
+  "theatre": [
+    "/images/theatre-1.webp"
+  ],
+  "scent": [
+    "/images/scent-1.webp",
+    "/images/scent-2.webp",
+    "/images/scent-3.webp"
+  ]
+}
