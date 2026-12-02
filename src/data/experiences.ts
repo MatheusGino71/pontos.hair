@@ -62,7 +62,7 @@ export const experiences: Experience[] = [
     location: 'Milan, Italy', country: 'Italy', category: 'education',
     description: { en: 'Spend two days learning with Durim in Milan and take new techniques back to your salon. Your reward includes admission to both days, flights and accommodation.', pt: 'Aprenda por dois dias com Durim em Milão e leve novas técnicas para seu salão. A recompensa inclui acesso aos dois dias, voos e hospedagem.' },
     included: [{ en: 'Admission to both masterclass days', pt: 'Acesso aos dois dias de masterclass' }, { en: 'Flights and accommodation included in the package', pt: 'Voos e hospedagem incluídos no pacote' }],
-    images: assets.durim, cover: assets.durim[0], artwork: true,
+    images: assets.durim, cover: assets.durim[0],
   },
   {
     id: 'hair-trendy', title: { en: 'Your work deserves the spotlight.', pt: 'Seu trabalho merece destaque.' },

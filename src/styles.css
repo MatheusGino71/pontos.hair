@@ -146,6 +146,13 @@ label{font-size:.84rem;font-weight:500}form label{display:flex;flex-direction:co
   .benefits-intro .text-link{min-height:48px}
 }
 
+/* Match Durim's original portrait format instead of adding side bars. */
+.experience-card .card-image.durim-cover,
+.featured-grid>.experience-card:last-child .card-image.durim-cover,
+.detail-main-image.durim-cover{height:auto;aspect-ratio:3/4}
+.card-image.durim-cover img,.detail-main-image.durim-cover img{object-fit:cover;object-position:center}
+.detail-main-image.durim-cover>button:first-child{position:absolute;inset:0}
+
 /* Page changes leave the masthead in place and animate only the content. */
 :root{view-transition-name:none}
 .route-content{view-transition-name:route-content;min-width:0}
