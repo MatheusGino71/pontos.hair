@@ -38,3 +38,4 @@ await fs.mkdir(path.join(root, 'src/data'), { recursive: true });
 await fs.writeFile(path.join(root, 'src/data/assets.json'), JSON.stringify(manifest, null, 2));
 await fs.writeFile(path.join(destination, 'inventory.json'), JSON.stringify(inventory, null, 2));
 console.log(`Prepared all ${inventory.length} supplied images with responsive variants.`);
+await import('./prepare-hero.mjs');

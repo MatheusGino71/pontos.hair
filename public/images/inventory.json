@@ -154,5 +154,11 @@
     "output": "/images/scent-3.webp",
     "width": 540,
     "height": 720
+  },
+  {
+    "source": "IMG_6428.PNG",
+    "output": "/images/hero-img-6428.webp",
+    "width": 1254,
+    "height": 1254
   }
 ]

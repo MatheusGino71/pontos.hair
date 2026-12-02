@@ -58,6 +58,8 @@ As demais experiências são prévias editoriais, com datas e preços em aberto.
 
 Todos os 26 arquivos das oito pastas originais estão integrados às galerias das respectivas experiências. `public/images/inventory.json` relaciona cada original à sua versão no site. As imagens possuem variantes responsivas e carregamento tardio, preservando os originais na pasta superior `images`.
 
+A imagem principal da página inicial usa a arte `images/IMG_6428.PNG`, com versões WebP responsivas e encaixe sem corte do nome da marca. Para gerar apenas essa imagem, execute `node scripts/prepare-hero.mjs`.
+
 Para gerar novamente os arquivos a partir da pasta original:
 
 ```sh
