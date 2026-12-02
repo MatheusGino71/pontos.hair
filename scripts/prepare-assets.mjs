@@ -40,3 +40,4 @@ await fs.writeFile(path.join(destination, 'inventory.json'), JSON.stringify(inve
 console.log(`Prepared all ${inventory.length} supplied images with responsive variants.`);
 await import('./prepare-hero.mjs');
 await import('./prepare-hair-lab.mjs');
+await import('./prepare-candlelight-cover.mjs');

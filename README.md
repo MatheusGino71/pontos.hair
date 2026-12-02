@@ -60,6 +60,8 @@ Todos os 26 arquivos das oito pastas originais estão integrados às galerias da
 
 A imagem principal da página inicial usa a arte `images/IMG_6428.PNG`, com versões WebP responsivas e encaixe sem corte do nome da marca. Para gerar apenas essa imagem, execute `node scripts/prepare-hero.mjs`.
 
+As capas de HairLab, Candlelight e Durim usam os arquivos fornecidos `capahairlab.jpeg`, `capacandlelights.jpeg` e `capadurim.WEBP`, respectivamente. A capa de Durim é idêntica ao arquivo `Durim/CAPA.WEBP` já processado; sua versão existente é reutilizada e exibida inteira. As demais fotos continuam nas galerias.
+
 Para gerar novamente os arquivos a partir da pasta original:
 
 ```sh

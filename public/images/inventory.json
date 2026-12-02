@@ -166,5 +166,11 @@
     "output": "/images/hair-lab-cover.webp",
     "width": 2400,
     "height": 1792
+  },
+  {
+    "source": "capacandlelights.jpeg",
+    "output": "/images/candlelight-cover.webp",
+    "width": 2400,
+    "height": 1792
   }
 ]
