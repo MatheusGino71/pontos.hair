@@ -129,6 +129,20 @@ label{font-size:.84rem;font-weight:500}form label{display:flex;flex-direction:co
   .hero-brand-visual .floating-note{top:auto;bottom:155px}
 }
 
+.benefits-intro>.eyebrow{margin-bottom:30px}
+.benefits-intro h1{font-size:clamp(2.8rem,4.3vw,4.1rem);overflow-wrap:break-word}
+.benefits-intro .intro-grid>*{min-width:0}
+.benefits-intro .intro-grid>div>p{font-size:1rem;max-width:560px}
+.benefits-intro .intro-grid>div>p.large-copy{font-size:1.35rem;line-height:1.5;max-width:500px}
+.benefits-intro .text-link{margin-top:8px}
+@media(max-width:960px){.benefits-intro .intro-grid{gap:48px}}
+@media(max-width:760px){
+  .benefits-intro .intro-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .benefits-intro h1{font-size:clamp(2.3rem,8.5vw,3.6rem)}
+  .benefits-intro .intro-grid>div>p.large-copy{font-size:1.2rem}
+  .benefits-intro .text-link{min-height:48px}
+}
+
 /* Page changes leave the masthead in place and animate only the content. */
 :root{view-transition-name:none}
 .route-content{view-transition-name:route-content;min-width:0}
