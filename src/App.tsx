@@ -1,7 +1,9 @@
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { Bookmark, Check, CheckCircle2, ChevronDown, CircleHelp, Clock3, Globe2, GraduationCap, LayoutDashboard, LogOut, Menu, Minus, Music2, Plus, Search, Settings2, ShieldCheck, Sparkles, Ticket, Users, Wallet, X } from 'lucide-react';
 import { assets, categoryLabels, countries, countryLabels, experiences, type Experience, type Language } from './data/experiences';
 import { addPurchase, demoMemberId, makeInitialState, placesLeft, registerMember, requestRedemption, transitionRedemption, wallet, type ClubState, type Member, type RedemptionStatus } from './domain';
+import { createRouteNavigation } from './navigation';
 
 const STORAGE_KEY = 'hair-beauty-club-prototype-v1';
 const go = (path: string) => { window.location.hash = path; };
@@ -19,9 +21,24 @@ function readState(): ClubState {
   return makeInitialState();
 }
 function useRoute() {
-  const [route, setRoute] = useState(window.location.hash.slice(1) || '/');
-  useEffect(() => { const listener = () => setRoute(window.location.hash.slice(1) || '/'); window.addEventListener('hashchange', listener); return () => window.removeEventListener('hashchange', listener); }, []);
-  return route;
+  const [view, setView] = useState({ route: window.location.hash.slice(1) || '/', mode: 'fallback' });
+  useEffect(() => {
+    const navigation = createRouteNavigation({
+      initialRoute: window.location.hash.slice(1) || '/',
+      readRoute: () => window.location.hash.slice(1) || '/',
+      reducedMotion: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      commit: (route, mode) => {
+        if (mode === 'native') flushSync(() => setView({ route, mode }));
+        else setView(current => ({ route, mode: current.route.split('#')[0] === route.split('#')[0] ? current.mode : mode }));
+      },
+      startTransition: typeof document.startViewTransition === 'function'
+        ? update => document.startViewTransition(update)
+        : undefined,
+    });
+    window.addEventListener('hashchange', navigation.navigate);
+    return () => { window.removeEventListener('hashchange', navigation.navigate); navigation.dispose(); };
+  }, []);
+  return view;
 }
 function count(value: number, lang: Language) { return new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'pt-BR').format(value); }
 function dateLabel(value: string, lang: Language) { return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'pt-BR', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(value)); }
@@ -35,8 +52,8 @@ function statusLabel(status: RedemptionStatus, t: Translator) {
 function Img({ src, alt, className = '', eager = false }: { src: string; alt: string; className?: string; eager?: boolean }) {
   return <img className={className} src={src} srcSet={`${src.replace('.webp', '-small.webp')} 600w, ${src} 1400w`} sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 650px" alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />;
 }
-function Link({ to, children, className = '', onClick }: { to: string; children: ReactNode; className?: string; onClick?: () => void }) {
-  return <a href={`#${to}`} className={className} onClick={onClick}>{children}</a>;
+function Link({ to, children, className = '', onClick, current = false }: { to: string; children: ReactNode; className?: string; onClick?: () => void; current?: boolean }) {
+  return <a href={`#${to}`} className={className} onClick={onClick} aria-current={current ? 'page' : undefined}>{children}</a>;
 }
 function Logo({ light = false }: { light?: boolean }) {
   return <Link to="/" className={`logo ${light ? 'light' : ''}`}><span className="logo-symbol" aria-hidden="true">h<span>•</span></span><span>hair beauty club<small>BY GRACE PRO</small></span></Link>;
@@ -53,16 +70,34 @@ function Modal({ title, onClose, children, wide = false }: { title: string; onCl
 function Header({ route, lang, setLang }: { route: string; lang: Language; setLang: (lang: Language) => void }) {
   const { t, member } = useClub();
   const [menu, setMenu] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => setMenu(false), [route]);
+  useEffect(() => {
+    if (!menu) return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setMenu(false); menuButton.current?.focus(); }
+    };
+    const outside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setMenu(false);
+    };
+    document.addEventListener('keydown', escape);
+    document.addEventListener('pointerdown', outside);
+    return () => { document.removeEventListener('keydown', escape); document.removeEventListener('pointerdown', outside); };
+  }, [menu]);
   return <><div className="announcement"><span>{t('A little loyalty. A world of possibility.', 'Sua fidelidade abre um mundo de possibilidades.')}</span><span>{t('For the people behind great hair.', 'Para quem transforma a beleza dos cabelos.')}</span></div>
-    <header className="site-header"><div className="nav-wrap"><Logo />
-      <nav aria-label={t('Main navigation', 'Navegação principal')} className={menu ? 'main-nav open' : 'main-nav'}>
-        {[['/', t('The club', 'O clube')], ['/experiences', t('Experiences', 'Experiências')], ['/benefits', t('Member benefits', 'Benefícios')], ['/about', t('About us', 'Sobre nós')]].map(([to, label]) => <Link key={to} to={to} className={route === to ? 'active' : ''} onClick={() => setMenu(false)}>{label}</Link>)}
-        <Link to={member ? '/dashboard' : '/login'} className="mobile-account">{t('Member area', 'Área do profissional')}</Link>
+    <header ref={header} className="site-header"><div className="nav-wrap"><Logo />
+      <nav id="primary-navigation" aria-label={t('Main navigation', 'Navegação principal')} className={menu ? 'main-nav open' : 'main-nav'}>
+        {[['/', t('The club', 'O clube')], ['/experiences', t('Experiences', 'Experiências')], ['/benefits', t('Member benefits', 'Benefícios')], ['/about', t('About us', 'Sobre nós')]].map(([to, label]) => {
+          const active = route === to || (to === '/experiences' && route.startsWith('/experience/'));
+          return <Link key={to} to={to} current={active} className={active ? 'active' : ''} onClick={() => setMenu(false)}>{label}</Link>;
+        })}
+        <Link to={member ? '/dashboard' : '/login'} className="mobile-account" onClick={() => setMenu(false)}>{t('Member area', 'Área do profissional')}</Link>
+        {!member && <Link to="/join" className="mobile-join" onClick={() => setMenu(false)}>{t('Join the club', 'Faça parte')}</Link>}
       </nav>
       <div className="nav-actions"><label className="language-select"><Globe2 size={16} /><span className="sr-only">{t('Language', 'Idioma')}</span><select aria-label={t('Language', 'Idioma')} value={lang} onChange={e => setLang(e.target.value as Language)}><option value="en">EN</option><option value="pt">PT</option></select><ChevronDown size={12} /></label>
         <Link to={member ? '/dashboard' : '/login'} className="login-link">{t('Member area', 'Área do profissional')}</Link><Link to={member ? '/dashboard' : '/join'} className="button small dark">{member ? t('My club', 'Meu clube') : t('Join the club', 'Faça parte')}</Link>
-        <button className="menu-toggle icon-button" aria-label={t('Toggle menu', 'Abrir ou fechar menu')} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button></div>
+        <button ref={menuButton} className="menu-toggle icon-button" aria-label={t('Toggle menu', 'Abrir ou fechar menu')} aria-expanded={menu} aria-controls="primary-navigation" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button></div>
     </div></header></>;
 }
 function Footer() {
@@ -265,7 +300,7 @@ function Information({ privacy = false }: { privacy?: boolean }) {
 function NotFound() { const { t } = useClub(); return <section className="container empty-state"><Sparkles size={35} /><h1>{t('A different direction?', 'Um novo caminho?')}</h1><p>{t('We couldn’t find this page. Your next experience is still waiting.', 'Não encontramos esta página. Sua próxima experiência ainda espera por você.')}</p><Link to="/" className="button dark">{t('Back to the club', 'Voltar ao clube')}</Link></section>; }
 
 export default function App() {
-  const route = useRoute();
+  const { route, mode } = useRoute();
   const [state, setState] = useState<ClubState>(readState);
   const [lang, setLang] = useState<Language>(() => { try { return localStorage.getItem('hbc-language') === 'pt' ? 'pt' : 'en'; } catch { return 'en'; } });
   const [toast, setToast] = useState('');
@@ -288,5 +323,5 @@ export default function App() {
   else if (path === '/admin') page = <Admin />;
   else if (path === '/privacy' || path === '/prototype') page = <Information privacy={path === '/privacy'} />;
   else page = <NotFound />;
-  return <ClubContext.Provider value={{ lang, t, state, update, member, notify: setToast }}><a href="#main-content" className="skip-link" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>{t('Skip to content', 'Pular para o conteúdo')}</a><Header route={path} lang={lang} setLang={setLang} /><div id="main-content" tabIndex={-1}>{page}</div><Footer />{toast && <div className="toast" role="status"><CheckCircle2 size={20} /><span>{toast}</span><button onClick={() => setToast('')} aria-label={t('Dismiss message', 'Fechar mensagem')}><X size={17} /></button></div>}{storageError && <div className="storage-warning" role="alert">{t('Browser storage is unavailable. Changes will last for this session only.', 'O armazenamento do navegador está indisponível. As alterações durarão apenas nesta sessão.')}</div>}</ClubContext.Provider>;
+  return <ClubContext.Provider value={{ lang, t, state, update, member, notify: setToast }}><a href="#main-content" className="skip-link" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>{t('Skip to content', 'Pular para o conteúdo')}</a><Header route={path} lang={lang} setLang={setLang} /><div id="main-content" className="route-content" key={path} data-transition={mode} tabIndex={-1}>{page}</div><Footer />{toast && <div className="toast" role="status"><CheckCircle2 size={20} /><span>{toast}</span><button onClick={() => setToast('')} aria-label={t('Dismiss message', 'Fechar mensagem')}><X size={17} /></button></div>}{storageError && <div className="storage-warning" role="alert">{t('Browser storage is unavailable. Changes will last for this session only.', 'O armazenamento do navegador está indisponível. As alterações durarão apenas nesta sessão.')}</div>}</ClubContext.Provider>;
 }

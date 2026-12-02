@@ -21,6 +21,14 @@ npm run preview
 
 O site inicia em inglês. O seletor EN/PT traduz a navegação, páginas, formulários, estados e mensagens.
 
+## Navegação e mobile
+
+As mudanças de página usam transição de saída e entrada quando a View Transitions API está disponível. Os demais navegadores recebem uma entrada suave por CSS. A preferência de movimento reduzido desativa as animações. Links, histórico e âncoras continuam funcionando sem depender da animação; cliques rápidos mantêm o destino mais recente.
+
+O menu compacto atende telas de até 960 px, fecha ao selecionar uma página, clicar fora ou pressionar Escape, e mantém os atalhos de acesso e cadastro. Em telas de até 600 px, os cards e os formulários usam uma coluna. Controles de toque têm pelo menos 44 px e campos mobile usam fonte de 16 px. Tabelas e navegação interna possuem rolagem horizontal própria, e o botão de sair está disponível no mobile.
+
+A revisão desta versão incluiu análise dos breakpoints, compilação, testes da navegação e renderização das páginas em ambos os idiomas. A ferramenta de navegador não estava disponível para inspeção visual em dispositivos; essa verificação ainda precisa ser realizada antes de afirmar compatibilidade visual completa.
+
 ## Explorar o protótipo
 
 - Página inicial: `/#/`
