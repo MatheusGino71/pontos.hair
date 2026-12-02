@@ -178,5 +178,17 @@
     "output": "/images/content-cover.webp",
     "width": 736,
     "height": 1308
+  },
+  {
+    "source": "capadieslley.WEBP",
+    "output": "/images/dieslley-cover.webp",
+    "width": 3240,
+    "height": 4323
+  },
+  {
+    "source": "IMG_6440.JPG.jpeg",
+    "output": "/images/hair-trendy-cover.webp",
+    "width": 1792,
+    "height": 2400
   }
 ]

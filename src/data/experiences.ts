@@ -38,7 +38,7 @@ export const experiences: Experience[] = [
     location: 'Barcelona, Spain', country: 'Spain', category: 'education',
     description: { en: 'Take your craft somewhere new. Spend two days learning with Dieslley Braz in Barcelona, exploring techniques and bringing fresh inspiration back to your salon.', pt: 'Leve sua técnica a um novo destino. Aprenda por dois dias com Dieslley Braz em Barcelona e volte ao salão com novas técnicas e inspiração.' },
     included: [{ en: 'Two-day masterclass', pt: 'Masterclass de dois dias' }, { en: 'Flights and accommodation included in the package', pt: 'Voos e hospedagem incluídos no pacote' }],
-    images: assets.dieslley, cover: assets.dieslley[2],
+    images: ['/images/dieslley-cover.webp', ...assets.dieslley], cover: '/images/dieslley-cover.webp', artwork: true,
   },
   {
     id: 'marcos', title: { en: 'A day on the inside.', pt: 'Um dia nos bastidores.' },
@@ -70,7 +70,7 @@ export const experiences: Experience[] = [
     location: 'Poland', country: 'Poland', category: 'spotlight',
     description: { en: 'Showcase a collection, share your approach to hair or tell the story of your salon in a sponsored feature on Hair Trendy’s website. A new way to let your work be seen.', pt: 'Apresente uma coleção, compartilhe sua técnica ou conte a história do seu salão em uma publicação patrocinada no site da Hair Trendy. Um novo espaço para seu trabalho ser visto.' },
     included: [{ en: 'Sponsored website feature with a photo gallery', pt: 'Publicação patrocinada no site com galeria de fotos' }, { en: 'Professional credits and a shareable link', pt: 'Créditos profissionais e um link para compartilhar' }],
-    images: assets['hair-trendy'], cover: assets['hair-trendy'][0], points: 2400, capacity: 3,
+    images: ['/images/hair-trendy-cover.webp', ...assets['hair-trendy']], cover: '/images/hair-trendy-cover.webp', points: 2400, capacity: 3,
   },
   {
     id: 'content', title: { en: 'Your salon. Beautifully captured.', pt: 'Seu salão. Em sua melhor imagem.' },

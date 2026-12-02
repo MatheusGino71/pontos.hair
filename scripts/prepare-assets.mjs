@@ -42,3 +42,4 @@ await import('./prepare-hero.mjs');
 await import('./prepare-hair-lab.mjs');
 await import('./prepare-candlelight-cover.mjs');
 await import('./prepare-content-cover.mjs');
+await import('./prepare-editorial-covers.mjs');
