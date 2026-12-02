@@ -1,4 +1,4 @@
-# Hair Beauty Club
+# pontos.hair — Hair Beauty Club
 
 Site e protótipo navegável da Grace Pro, implementado com React, TypeScript e Vite.
 
