@@ -168,12 +168,6 @@
     "height": 1792
   },
   {
-    "source": "capacandlelights.jpeg",
-    "output": "/images/candlelight-cover.webp",
-    "width": 2400,
-    "height": 1792
-  },
-  {
     "source": "cap1.jpeg",
     "output": "/images/content-cover.webp",
     "width": 736,
@@ -190,5 +184,11 @@
     "output": "/images/hair-trendy-cover.webp",
     "width": 1792,
     "height": 2400
+  },
+  {
+    "source": "capacandlelights.jpeg",
+    "output": "/images/candlelight-landscape.webp",
+    "width": 2400,
+    "height": 1792
   }
 ]

@@ -54,7 +54,7 @@ export const experiences: Experience[] = [
     location: 'Warsaw, Poland', country: 'Poland', category: 'lifestyle',
     description: { en: 'Hear classical favourites, film scores and tributes to iconic artists performed live by candlelight. Choose the programme that suits you and settle in for an intimate evening of music in Warsaw.', pt: 'Ouça clássicos, trilhas de cinema e tributos a grandes artistas ao vivo à luz de velas. Escolha sua programação e aproveite uma noite intimista de música em Varsóvia.' },
     included: [{ en: 'A live music experience by candlelight', pt: 'Uma experiência de música ao vivo à luz de velas' }, { en: 'Programme and dates to be confirmed', pt: 'Programação e datas a confirmar' }],
-    images: ['/images/candlelight-cover.webp', ...assets.candlelight], cover: '/images/candlelight-cover.webp',
+    images: ['/images/candlelight-landscape.webp', ...assets.candlelight], cover: '/images/candlelight-landscape.webp',
   },
   {
     id: 'durim', title: { en: 'New techniques. Milan energy.', pt: 'Novas técnicas. A energia de Milão.' },
