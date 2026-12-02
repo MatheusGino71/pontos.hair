@@ -23,6 +23,8 @@ export const countryLabels: Record<string, Bilingual> = {
   Poland: { en: 'Poland', pt: 'Polônia' }, Czechia: { en: 'Czechia', pt: 'Tchéquia' },
   Slovakia: { en: 'Slovakia', pt: 'Eslováquia' }, Lithuania: { en: 'Lithuania', pt: 'Lituânia' },
   Latvia: { en: 'Latvia', pt: 'Letônia' }, Estonia: { en: 'Estonia', pt: 'Estônia' },
+  Spain: { en: 'Spain', pt: 'Espanha' }, Italy: { en: 'Italy', pt: 'Itália' },
+  'United Kingdom': { en: 'United Kingdom', pt: 'Reino Unido' }, Brazil: { en: 'Brazil', pt: 'Brasil' },
 };
 export const categoryLabels: Record<Category, Bilingual> = {
   education: { en: 'Education & access', pt: 'Educação e acesso' },

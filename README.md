@@ -31,6 +31,10 @@ A revisão desta versão incluiu análise dos breakpoints, compilação, testes 
 
 ## Explorar o protótipo
 
+O bloco de apresentação na página inicial e em Sobre nós segue a referência de texto à esquerda e mapa à direita. O mapa destaca os seis mercados Grace Pro: Polônia, Tchéquia, Eslováquia, Lituânia, Letônia e Estônia. Clique nos países ou use os botões de seleção para ver os detalhes e abrir o catálogo filtrado. Os contornos também respondem a Tab, Enter e Espaço. Países sem experiências locais cadastradas exibem a coleção como em preparação.
+
+Os contornos geográficos são do [Natural Earth, em domínio público](https://www.naturalearthdata.com/about/terms-of-use/), com [fonte GeoJSON](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson). A geometria reduzida é incluída no projeto; o mapa não exige chaves, serviços externos nem acesso à rede durante o uso. Para gerar os contornos novamente, execute `node scripts/prepare-market-map.mjs`.
+
 - Página inicial: `/#/`
 - Catálogo e filtros: `/#/experiences`
 - Recompensa confirmada: `/#/experience/hair-trendy`

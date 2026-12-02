@@ -5,6 +5,10 @@ export interface PageTransition {
   updateCallbackDone: Promise<unknown>;
 }
 
+export function routePath(route: string) {
+  return route.split(/[?#]/)[0] || '/';
+}
+
 interface RouteNavigationOptions {
   initialRoute: string;
   readRoute: () => string;
@@ -22,7 +26,7 @@ export function createRouteNavigation(options: RouteNavigationOptions) {
   function navigate() {
     const next = options.readRoute();
     if (next === requestedRoute) return;
-    const pageChanged = next.split('#')[0] !== requestedRoute.split('#')[0];
+    const pageChanged = routePath(next) !== routePath(requestedRoute);
     requestedRoute = next;
     const requestRevision = ++revision;
     transition?.skipTransition();
