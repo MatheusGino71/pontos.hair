@@ -172,5 +172,11 @@
     "output": "/images/candlelight-cover.webp",
     "width": 2400,
     "height": 1792
+  },
+  {
+    "source": "cap1.jpeg",
+    "output": "/images/content-cover.webp",
+    "width": 736,
+    "height": 1308
   }
 ]

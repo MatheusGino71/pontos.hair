@@ -41,3 +41,4 @@ console.log(`Prepared all ${inventory.length} supplied images with responsive va
 await import('./prepare-hero.mjs');
 await import('./prepare-hair-lab.mjs');
 await import('./prepare-candlelight-cover.mjs');
+await import('./prepare-content-cover.mjs');

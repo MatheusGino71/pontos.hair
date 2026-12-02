@@ -78,7 +78,7 @@ export const experiences: Experience[] = [
     location: 'Location to be confirmed', country: 'TBC', category: 'spotlight',
     description: { en: 'Give your salon’s story a visual voice. A day of photography and filming to create professional content for your social channels.', pt: 'Dê uma voz visual à história do seu salão. Um dia de fotografia e filmagem para criar conteúdo profissional para suas redes sociais.' },
     included: [{ en: 'A day of photography and filming', pt: 'Um dia de fotografia e filmagem' }, { en: 'Content for your salon’s social channels', pt: 'Conteúdo para as redes sociais do seu salão' }],
-    images: assets.content, cover: assets.content[0],
+    images: ['/images/content-cover.webp', ...assets.content], cover: '/images/content-cover.webp',
   },
   {
     id: 'theatre', title: { en: 'Make room for a little culture.', pt: 'Abra espaço para a cultura.' },
