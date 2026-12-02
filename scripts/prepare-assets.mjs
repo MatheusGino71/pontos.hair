@@ -39,3 +39,4 @@ await fs.writeFile(path.join(root, 'src/data/assets.json'), JSON.stringify(manif
 await fs.writeFile(path.join(destination, 'inventory.json'), JSON.stringify(inventory, null, 2));
 console.log(`Prepared all ${inventory.length} supplied images with responsive variants.`);
 await import('./prepare-hero.mjs');
+await import('./prepare-hair-lab.mjs');

@@ -160,5 +160,11 @@
     "output": "/images/hero-img-6428.webp",
     "width": 1254,
     "height": 1254
+  },
+  {
+    "source": "capahairlab.jpeg",
+    "output": "/images/hair-lab-cover.webp",
+    "width": 2400,
+    "height": 1792
   }
 ]

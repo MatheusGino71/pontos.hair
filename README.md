@@ -52,7 +52,7 @@ Confirmado: cadastro aberto e individual, compras lançadas manualmente, inglês
 
 Pendente: conversão e validade de pontos, elegibilidade e liberação, datas e catálogo definitivo, preços das demais experiências, representantes e seus contatos. As 2.330 contas do briefing não foram importadas nem exibidas como estatística.
 
-As demais experiências são prévias editoriais, com datas e preços em aberto. HAIR.LAB é citado na página de benefícios; não há card com imagem substituta, porque nenhuma imagem específica foi fornecida. As capas Hair Trendy ilustram a publicação, e o benefício descrito é uma matéria patrocinada no **site**, conforme o briefing.
+As demais experiências são prévias editoriais, com datas e preços em aberto. A seção inicial apresenta os quatro cards do briefing: HAIR.LAB VIP em São Paulo, um dia no The Six com Marcos Veríssimo, Candlelight em Varsóvia e masterclass de dois dias com Durim em Milão. A grade usa quatro colunas no desktop, duas no tablet e uma no celular. O HAIR.LAB utiliza a capa fornecida `images/capahairlab.jpeg`, otimizada para WebP. As capas Hair Trendy ilustram a publicação, e o benefício descrito é uma matéria patrocinada no **site**, conforme o briefing.
 
 ## Imagens
 

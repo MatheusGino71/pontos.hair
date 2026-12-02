@@ -40,9 +40,9 @@ export const experiences: Experience[] = [
   },
   {
     id: 'marcos', title: { en: 'A day on the inside.', pt: 'Um dia nos bastidores.' },
-    eyebrow: { en: 'The Six with Marcos Veríssimo', pt: 'The Six com Marcos Veríssimo' },
+    eyebrow: { en: 'A Day at The Six with Marcos Veríssimo', pt: 'Um dia no The Six com Marcos Veríssimo' },
     location: 'London, United Kingdom', country: 'United Kingdom', category: 'education',
-    description: { en: 'Step inside The Six in London. Join Marcos Veríssimo for business mentoring and see how a working salon and its team approach their day.', pt: 'Conheça os bastidores do The Six em Londres. Tenha uma mentoria de negócios com Marcos Veríssimo e acompanhe a rotina do salão e de sua equipe.' },
+    description: { en: 'Join Marcos Veríssimo for business mentoring at The Six in London and spend a day seeing how the salon and its team work first-hand.', pt: 'Participe de uma mentoria de negócios com Marcos Veríssimo no The Six, em Londres, e passe um dia acompanhando de perto o trabalho do salão e de sua equipe.' },
     included: [{ en: 'Business mentoring with Marcos Veríssimo', pt: 'Mentoria de negócios com Marcos Veríssimo' }, { en: 'A day inside a working London salon', pt: 'Um dia dentro de um salão em Londres' }],
     images: assets.marcos, cover: assets.marcos[0], artwork: true,
   },
@@ -50,15 +50,15 @@ export const experiences: Experience[] = [
     id: 'candlelight', title: { en: 'An evening in a different light.', pt: 'Uma noite sob uma nova luz.' },
     eyebrow: { en: 'Candlelight in Warsaw', pt: 'Candlelight em Varsóvia' },
     location: 'Warsaw, Poland', country: 'Poland', category: 'lifestyle',
-    description: { en: 'Press pause on the everyday. Hear classical favourites, film scores and tributes to iconic artists performed live by candlelight in Warsaw.', pt: 'Dê uma pausa na rotina. Ouça clássicos, trilhas de cinema e tributos a grandes artistas em um concerto à luz de velas em Varsóvia.' },
+    description: { en: 'Hear classical favourites, film scores and tributes to iconic artists performed live by candlelight. Choose the programme that suits you and settle in for an intimate evening of music in Warsaw.', pt: 'Ouça clássicos, trilhas de cinema e tributos a grandes artistas ao vivo à luz de velas. Escolha sua programação e aproveite uma noite intimista de música em Varsóvia.' },
     included: [{ en: 'A live music experience by candlelight', pt: 'Uma experiência de música ao vivo à luz de velas' }, { en: 'Programme and dates to be confirmed', pt: 'Programação e datas a confirmar' }],
     images: assets.candlelight, cover: assets.candlelight[0], artwork: true,
   },
   {
     id: 'durim', title: { en: 'New techniques. Milan energy.', pt: 'Novas técnicas. A energia de Milão.' },
-    eyebrow: { en: 'Two-day masterclass with Durim', pt: 'Masterclass de dois dias com Durim' },
+    eyebrow: { en: 'Two-Day Masterclass with Durim in Milan', pt: 'Masterclass de dois dias com Durim em Milão' },
     location: 'Milan, Italy', country: 'Italy', category: 'education',
-    description: { en: 'Spend two days learning with Durim in Milan. Explore his approach to hair and take new techniques back to your salon, with flights and accommodation included in the package.', pt: 'Aprenda por dois dias com Durim em Milão. Explore sua abordagem e leve novas técnicas para o salão, com voos e hospedagem incluídos no pacote.' },
+    description: { en: 'Spend two days learning with Durim in Milan and take new techniques back to your salon. Your reward includes admission to both days, flights and accommodation.', pt: 'Aprenda por dois dias com Durim em Milão e leve novas técnicas para seu salão. A recompensa inclui acesso aos dois dias, voos e hospedagem.' },
     included: [{ en: 'Admission to both masterclass days', pt: 'Acesso aos dois dias de masterclass' }, { en: 'Flights and accommodation included in the package', pt: 'Voos e hospedagem incluídos no pacote' }],
     images: assets.durim, cover: assets.durim[5],
   },
@@ -94,5 +94,16 @@ export const experiences: Experience[] = [
     included: [{ en: 'Part of the upcoming local experience selection', pt: 'Parte da seleção de experiências locais em preparação' }, { en: 'Full details to be announced', pt: 'Detalhes completos em breve' }],
     images: assets.scent, cover: assets.scent[0],
   },
+  {
+    id: 'hair-lab', title: { en: 'A day with Brazil’s leading hair artists.', pt: 'Um dia com grandes nomes da beleza brasileira.' },
+    eyebrow: { en: 'HAIR.LAB VIP in São Paulo', pt: 'HAIR.LAB VIP em São Paulo' },
+    location: 'São Paulo, Brazil', country: 'Brazil', category: 'education',
+    description: { en: 'Get VIP access to HAIR.LAB and spend a day learning from leading Brazilian hairstylists, including Romeu Felipe, Washington Nunes and Danilo Herbert.', pt: 'Tenha acesso VIP ao HAIR.LAB e passe um dia aprendendo com grandes cabeleireiros brasileiros, incluindo Romeu Felipe, Washington Nunes e Danilo Herbert.' },
+    included: [{ en: 'VIP access to HAIR.LAB in São Paulo', pt: 'Acesso VIP ao HAIR.LAB em São Paulo' }, { en: 'A day learning from leading Brazilian hairstylists', pt: 'Um dia de aprendizado com grandes cabeleireiros brasileiros' }],
+    images: ['/images/hair-lab-cover.webp'], cover: '/images/hair-lab-cover.webp',
+  },
 ];
+
+export const featuredExperiences = ['hair-lab', 'marcos', 'candlelight', 'durim']
+  .map(id => experiences.find(experience => experience.id === id)!);
 export { assets };
