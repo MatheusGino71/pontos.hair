@@ -50,6 +50,10 @@ Solicitar Hair Trendy reserva 2.400 pontos e uma das três vagas. A aprovação 
 
 ## Escopo e decisões
 
+Os textos institucionais de `projeto/HAIR BEAUTY CLUB.docx` estão centralizados em `src/data/club-copy.ts`, com tradução para português. As oito partes do briefing aparecem nas seções de apresentação, benefícios, três passos, experiências, Spotlight, convite ao cadastro, categorias de experiências e equipe Grace Pro. Os cinco benefícios, os quatro tipos de suporte, os sete municípios da seleção inicial e a descrição completa da publicação Hair Trendy foram incluídos. País e cidade contextualizam o painel da equipe; os contatos locais continuam pendentes.
+
+Foram preservadas as decisões posteriores ao documento: a conversão de €1 por ponto permanece pendente, a estatística de 2.330 contas não é exibida, e as três vagas da Hair Trendy são definitivas. Rótulos editoriais do Word, como “Botão” e “Ícone”, orientam os componentes e não aparecem como conteúdo do site.
+
 Esta entrega é um protótipo de interface com persistência local (`localStorage`), sem backend, autenticação real, envio de e-mail, integrações ou reservas reais. O console é deliberadamente aberto para demonstrar o trabalho da equipe. Use dados fictícios. A persistência é individual por navegador e endereço do site.
 
 Confirmado: cadastro aberto e individual, compras lançadas manualmente, inglês e português, aprovação de resgates com reserva de pontos/vaga, Hair Trendy por 2.400 pontos e três vagas na primeira edição.

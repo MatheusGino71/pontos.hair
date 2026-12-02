@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { Check, Globe2, MapPin, Plus } from 'lucide-react';
 import { countryLabels, experiences, type Language } from './data/experiences';
 import geometry from './data/market-map.json';
+import { clubCopy } from './data/club-copy';
 import { graceMarkets, marketExperiencesRoute, type MarketCode } from './market-routing';
 
 export default function MarketsSection({ language }: { language: Language }) {
@@ -17,11 +18,10 @@ export default function MarketsSection({ language }: { language: Language }) {
     <div className="network-copy">
       <p className="eyebrow"><span />{t('CENTRAL EUROPE & THE BALTICS', 'EUROPA CENTRAL E PAÍSES BÁLTICOS')}</p>
       <h2 id={`${instance}-heading`}>{t('About Hair Beauty Club', 'Sobre o Hair Beauty Club')}</h2>
-      <p>{t('Hair Beauty Club is Grace Pro’s rewards and networking programme for hairstylists, colourists and salon teams. We connect the people behind great hair with opportunities to learn, create and get their work seen.', 'O Hair Beauty Club é o programa de recompensas e relacionamento da Grace Pro para cabeleireiros, coloristas e equipes de salões. Conectamos os profissionais por trás de grandes trabalhos a oportunidades para aprender, criar e ganhar visibilidade.')}</p>
-      <p>{t('From international masterclasses and time inside working salons to professional content and local cultural experiences, the club brings your professional growth and your time off together.', 'De masterclasses internacionais e vivências em salões à produção de conteúdo profissional e experiências culturais locais, o clube une seu desenvolvimento profissional ao seu tempo livre.')}</p>
-      <p>{t('Across Poland, Czechia, Slovakia, Lithuania, Latvia and Estonia, we’re building a community where hair professionals can learn from one another and discover what comes next.', 'Na Polônia, Tchéquia, Eslováquia, Lituânia, Letônia e Estônia, estamos construindo uma comunidade em que profissionais da beleza aprendem uns com os outros e descobrem novas possibilidades.')}</p>
+      {clubCopy.about.map(paragraph => <p key={paragraph.en}>{paragraph[language]}</p>)}
       <ul className="network-facts">
         <li><Check size={18} /><span><strong>{t('6 Grace Pro markets', '6 mercados Grace Pro')}</strong> {t('across Central Europe and the Baltics.', 'na Europa Central e nos países bálticos.')}</span></li>
+        <li><Check size={18} /><span><strong>{t('7 cities', '7 cidades')}</strong> {t('in our initial selection of local experiences.', 'na nossa seleção inicial de experiências locais.')}</span></li>
         <li><Check size={18} /><span><strong>{t('3 featured professional haircare brands', '3 marcas profissionais em destaque')}</strong> · BRAÉ, Dr. Sorbie {t('and', 'e')} Tempting Professional.</span></li>
         <li><Check size={18} /><span><strong>{t('Individual membership', 'Cadastro individual')}</strong> {t('for hairstylists, colourists and salon professionals.', 'para cabeleireiros, coloristas e profissionais de salões.')}</span></li>
       </ul>

@@ -1,4 +1,5 @@
 import assets from './assets.json';
+import { clubCopy } from './club-copy';
 
 export type Language = 'en' | 'pt';
 export type Bilingual = { en: string; pt: string };
@@ -68,7 +69,7 @@ export const experiences: Experience[] = [
     id: 'hair-trendy', title: { en: 'Your work deserves the spotlight.', pt: 'Seu trabalho merece destaque.' },
     eyebrow: { en: 'Your Work in Hair Trendy', pt: 'Seu trabalho na Hair Trendy' },
     location: 'Poland', country: 'Poland', category: 'spotlight',
-    description: { en: 'Showcase a collection, share your approach to hair or tell the story of your salon in a sponsored feature on Hair Trendy’s website. A new way to let your work be seen.', pt: 'Apresente uma coleção, compartilhe sua técnica ou conte a história do seu salão em uma publicação patrocinada no site da Hair Trendy. Um novo espaço para seu trabalho ser visto.' },
+    description: clubCopy.hairTrendy,
     included: [{ en: 'Sponsored website feature with a photo gallery', pt: 'Publicação patrocinada no site com galeria de fotos' }, { en: 'Professional credits and a shareable link', pt: 'Créditos profissionais e um link para compartilhar' }],
     images: ['/images/hair-trendy-cover.webp', ...assets['hair-trendy']], cover: '/images/hair-trendy-cover.webp', points: 2400, capacity: 3,
   },

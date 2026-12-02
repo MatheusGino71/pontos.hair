@@ -153,6 +153,38 @@ label{font-size:.84rem;font-weight:500}form label{display:flex;flex-direction:co
 .card-image.durim-cover img,.detail-main-image.durim-cover img{object-fit:cover;object-position:center}
 .detail-main-image.durim-cover>button:first-child{position:absolute;inset:0}
 
+/* Complete programme copy from the project brief. */
+.document-benefits,.document-join{display:grid;grid-template-columns:1fr 1fr;gap:80px;border-top:1px solid var(--line)}
+.document-benefits h2,.document-join h2,.document-categories>h2{font-size:clamp(2rem,3.3vw,3.2rem);max-width:650px}
+.document-benefits .text-link,.document-join .button{margin-top:28px}
+.document-benefits-list{list-style:none;margin:0;padding:0}
+.document-benefits-list li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-size:1rem;line-height:1.7}
+.document-benefits-list li:first-child{padding-top:0}
+.document-benefits-list svg{flex:0 0 20px;color:var(--green);margin-top:4px}
+.document-prose p,.document-category-grid p{font-size:1rem;line-height:1.8;color:var(--muted)}
+.document-prose p+p{margin-top:20px}
+.document-categories{border-top:1px solid var(--line)}
+.document-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px;margin-top:40px}
+.document-category-grid .line-icon{margin-bottom:24px}
+.document-category-grid h3{font-size:1.5rem;margin-bottom:18px}
+.document-category-grid .text-link{margin-top:20px}
+.document-support{margin-top:25px}
+.document-support li{font-size:1rem}
+.team-panel .team-city-label{margin-top:22px}
+.team-city{display:block;width:100%;min-height:48px;background:#fff;border:1px solid #d8decf;border-radius:4px;padding:12px;font-size:1rem}
+.team-panel>div[aria-live]>p{font-size:1rem;line-height:1.7;margin-block:16px 25px;color:var(--muted)}
+.team-panel>div[aria-live]>h3{font-size:1.35rem;overflow-wrap:anywhere}
+.team-panel select{width:100%;font-size:1rem;min-height:48px}
+@media(max-width:960px){.document-benefits,.document-join{gap:40px}.document-category-grid{gap:36px}}
+@media(max-width:760px){
+  .document-benefits,.document-join,.document-category-grid{grid-template-columns:minmax(0,1fr);gap:30px}
+  .document-category-grid{gap:40px}
+  .document-benefits-list li{font-size:1rem}
+  .document-support li{font-size:1rem!important}
+  .document-benefits>*,.document-join>*,.document-category-grid>*{min-width:0}
+  .document-join .button{width:100%}
+}
+
 /* Page changes leave the masthead in place and animate only the content. */
 :root{view-transition-name:none}
 .route-content{view-transition-name:route-content;min-width:0}
