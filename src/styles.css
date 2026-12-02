@@ -146,12 +146,12 @@ label{font-size:.84rem;font-weight:500}form label{display:flex;flex-direction:co
   .benefits-intro .text-link{min-height:48px}
 }
 
-/* Match Durim's original portrait format instead of adding side bars. */
-.experience-card .card-image.durim-cover,
-.featured-grid>.experience-card:last-child .card-image.durim-cover,
-.detail-main-image.durim-cover{height:auto;aspect-ratio:3/4}
-.card-image.durim-cover img,.detail-main-image.durim-cover img{object-fit:cover;object-position:center}
-.detail-main-image.durim-cover>button:first-child{position:absolute;inset:0}
+/* Match the Dieslley and Durim artwork to its original portrait format. */
+.experience-card .card-image.portrait-cover,
+.featured-grid>.experience-card:last-child .card-image.portrait-cover,
+.detail-main-image.portrait-cover{height:auto;aspect-ratio:3/4}
+.card-image.portrait-cover img,.detail-main-image.portrait-cover img{object-fit:cover;object-position:center}
+.detail-main-image.portrait-cover>button:first-child{position:absolute;inset:0}
 
 /* Complete programme copy from the project brief. */
 .document-benefits,.document-join{display:grid;grid-template-columns:1fr 1fr;gap:80px;border-top:1px solid var(--line)}

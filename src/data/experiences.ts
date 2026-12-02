@@ -39,7 +39,7 @@ export const experiences: Experience[] = [
     location: 'Barcelona, Spain', country: 'Spain', category: 'education',
     description: { en: 'Take your craft somewhere new. Spend two days learning with Dieslley Braz in Barcelona, exploring techniques and bringing fresh inspiration back to your salon.', pt: 'Leve sua técnica a um novo destino. Aprenda por dois dias com Dieslley Braz em Barcelona e volte ao salão com novas técnicas e inspiração.' },
     included: [{ en: 'Two-day masterclass', pt: 'Masterclass de dois dias' }, { en: 'Flights and accommodation included in the package', pt: 'Voos e hospedagem incluídos no pacote' }],
-    images: ['/images/dieslley-cover.webp', ...assets.dieslley], cover: '/images/dieslley-cover.webp', artwork: true,
+    images: ['/images/dieslley-cover.webp', ...assets.dieslley], cover: '/images/dieslley-cover.webp',
   },
   {
     id: 'marcos', title: { en: 'A day on the inside.', pt: 'Um dia nos bastidores.' },
