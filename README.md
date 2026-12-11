@@ -62,9 +62,13 @@ Confirmado: cadastro aberto e individual, compras lançadas manualmente, inglês
 
 Pendente: conversão e validade de pontos, elegibilidade e liberação, datas e catálogo definitivo, preços das demais experiências, representantes e seus contatos. As 2.330 contas do briefing não foram importadas nem exibidas como estatística.
 
-As demais experiências são prévias editoriais, com datas e preços em aberto. A seção inicial apresenta os quatro cards do briefing: HAIR.LAB VIP em São Paulo, um dia no The Six com Marcos Veríssimo, Candlelight em Varsóvia e masterclass de dois dias com Durim em Milão. A grade usa quatro colunas no desktop, duas no tablet e uma no celular. O HAIR.LAB utiliza a capa fornecida `images/capahairlab.jpeg`, otimizada para WebP. As capas Hair Trendy ilustram a publicação, e o benefício descrito é uma matéria patrocinada no **site**, conforme o briefing.
+As mentorias com Yulia Litvinova e José Almendral custam 10.000 pontos cada, acontecem na Polônia e têm data a definir. Ambas aceitam solicitações demonstrativas sujeitas à aprovação, com reserva de pontos e sem um limite de vagas publicado. Os dois mentores têm uma seção exclusiva logo após a apresentação do clube, com retratos grandes, nomes em evidência e acabamento em verde e dourado. No catálogo, seus cards têm o selo de mentor em destaque.
+
+As demais experiências são prévias editoriais, com datas e preços em aberto. A seleção geral da página inicial apresenta os quatro cards do briefing: HAIR.LAB VIP em São Paulo, um dia no The Six com Marcos Veríssimo, Candlelight em Varsóvia e masterclass de dois dias com Durim em Milão. A grade usa quatro colunas no desktop, duas no tablet e uma no celular. O HAIR.LAB utiliza a capa fornecida `images/capahairlab.jpeg`, otimizada para WebP. As capas Hair Trendy ilustram a publicação, e o benefício descrito é uma matéria patrocinada no **site**, conforme o briefing.
 
 ## Imagens
+
+As novas fotos usam versões WebP responsivas: `yuliaimg` e `jose` nas capas das mentorias, `resgate1` na abertura do catálogo e na galeria de Yulia, e `bnt` no resumo de benefícios. Para processar apenas essas quatro fotos, execute `node scripts/prepare-mentoring-assets.mjs`.
 
 A capa de Photography & content day usa `images/cap1.jpeg`, com versões WebP responsivas. Execute `node scripts/prepare-content-cover.mjs` para regenerá-las.
 

@@ -5,7 +5,7 @@ import { countries, countryLabels, type Language } from './data/experiences';
 
 export function MemberBenefitsSummary({ language, showLink = true }: { language: Language; showLink?: boolean }) {
   return <section className="section container document-benefits" aria-labelledby="member-benefits-heading">
-    <div><p className="eyebrow"><span />{language === 'en' ? 'MEMBER BENEFITS' : 'BENEFÍCIOS PARA MEMBROS'}</p><h2 id="member-benefits-heading">{language === 'en' ? 'Member benefits' : 'Benefícios para membros'}</h2>{showLink && <a className="text-link" href="#/benefits">{language === 'en' ? 'Explore all member benefits' : 'Explore todos os benefícios'}<Plus size={18} /></a>}</div>
+    <div><p className="eyebrow"><span />{language === 'en' ? 'MEMBER BENEFITS' : 'BENEFÍCIOS PARA MEMBROS'}</p><h2 id="member-benefits-heading">{language === 'en' ? 'Member benefits' : 'Benefícios para membros'}</h2>{showLink && <a className="text-link" href="#/benefits">{language === 'en' ? 'Explore all member benefits' : 'Explore todos os benefícios'}<Plus size={18} /></a>}<img className="benefits-editorial-image" src="/images/bnt.webp" srcSet="/images/bnt-small.webp 600w, /images/bnt.webp 1400w" sizes="(max-width: 760px) 100vw, 420px" alt={language === 'en' ? 'Brunette hair styled in soft waves' : 'Cabelo castanho com ondas suaves'} loading="lazy" width="1087" height="1446" /></div>
     <ul className="document-benefits-list">{clubCopy.benefits.map(item => <li key={item.en}><Check size={20} /><span>{item[language]}</span></li>)}</ul>
   </section>;
 }

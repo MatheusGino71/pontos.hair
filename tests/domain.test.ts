@@ -33,6 +33,21 @@ test('manual purchase credits explicit points; duplicate references and invalid 
   assert.throws(() => addPurchase(state, { ...purchase, reference: ' inv-01 ' }), /reference/);
   for (const points of [-1, 0, 0.5, NaN, Infinity]) assert.throws(() => addPurchase(state, { ...purchase, points }), /purchase/);
 });
+test('mentoring rewards reserve 10,000 points without inventing a place limit', () => {
+  const mentoring = { id: 'yulia', points: 10000 };
+  assert.throws(() => requestRedemption(makeInitialState(), demoMemberId, mentoring, 'r', ''), /balance/);
+  const funded = addPurchase(makeInitialState(), { id: 'mentoring-credit', memberId: demoMemberId, reference: 'MENTORING', amount: 0, currency: 'EUR', points: 15200, date: '' });
+  const pending = requestRedemption(funded, demoMemberId, mentoring, 'yulia-request', '2026-12-11');
+  assert.equal(wallet(pending, demoMemberId).reserved, 10000);
+  assert.equal(wallet(pending, demoMemberId).available, 10000);
+  assert.throws(() => requestRedemption(pending, demoMemberId, mentoring, 'duplicate', ''), /duplicate/);
+  const both = requestRedemption(pending, demoMemberId, { id: 'jose', points: 10000 }, 'jose-request', '2026-12-11');
+  assert.equal(wallet(both, demoMemberId).available, 0);
+  const approved = transitionRedemption(both, 'jose-request', 'approved');
+  const cancelled = transitionRedemption(approved, 'yulia-request', 'cancelled');
+  assert.deepEqual(wallet(cancelled, demoMemberId), { earned: 20000, reserved: 0, used: 10000, available: 10000 });
+  assert.throws(() => requestRedemption(funded, demoMemberId, { ...mentoring, capacity: 0 }, 'closed', ''), /unavailable/);
+});
 test('new individual accounts have zero points; email duplicates are case insensitive', () => {
   const member = { id: 'new', name: 'New Member', email: 'hello@example.com', salon: 'Salon', country: 'Poland', city: 'Warsaw' };
   const state = registerMember(makeInitialState(), member);

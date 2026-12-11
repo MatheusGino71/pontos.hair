@@ -13,11 +13,13 @@ export interface Experience {
   eyebrow: Bilingual;
   description: Bilingual;
   included: Bilingual[];
+  date?: Bilingual;
   images: string[];
   cover: string;
   points?: number;
   capacity?: number;
   artwork?: boolean;
+  mentor?: { name: string; focus: Bilingual };
 }
 export const countries = ['Poland', 'Czechia', 'Slovakia', 'Lithuania', 'Latvia', 'Estonia'];
 export const countryLabels: Record<string, Bilingual> = {
@@ -28,11 +30,31 @@ export const countryLabels: Record<string, Bilingual> = {
   'United Kingdom': { en: 'United Kingdom', pt: 'Reino Unido' }, Brazil: { en: 'Brazil', pt: 'Brasil' },
 };
 export const categoryLabels: Record<Category, Bilingual> = {
-  education: { en: 'Education & access', pt: 'Educação e acesso' },
+  education: { en: 'Education & Mentoring', pt: 'Educação e mentoria' },
   lifestyle: { en: 'Life beyond the salon', pt: 'Além do salão' },
   spotlight: { en: 'Content & visibility', pt: 'Conteúdo e visibilidade' },
 };
 export const experiences: Experience[] = [
+  {
+    id: 'yulia', title: { en: 'Colour mentoring with Yulia Litvinova', pt: 'Mentoria de coloração com Yulia Litvinova' },
+    mentor: { name: 'Yulia Litvinova', focus: { en: 'Colour & technique', pt: 'Coloração e técnica' } },
+    eyebrow: { en: 'Colour Mentoring with Yulia Litvinova', pt: 'Mentoria de coloração com Yulia Litvinova' },
+    location: 'Poland', country: 'Poland', category: 'education',
+    date: { en: 'To be decided', pt: 'A definir' },
+    description: { en: 'Join Yulia Litvinova, an accomplished colourist and hairdresser, for a mentoring session. Drawing on years of teaching and leading workshops, Yulia shares her approach to colour and the techniques she created that went viral.', pt: 'Participe de uma sessão de mentoria com Yulia Litvinova, uma experiente colorista e cabeleireira. Com anos de ensino e condução de workshops, Yulia compartilha sua abordagem de coloração e as técnicas que criou e que viralizaram.' },
+    included: [{ en: 'Colour mentoring with Yulia Litvinova', pt: 'Mentoria de coloração com Yulia Litvinova' }, { en: 'Her approach to colour and the techniques she created that went viral', pt: 'Sua abordagem de coloração e as técnicas que criou e que viralizaram' }],
+    images: ['/images/yuliaimg.webp', '/images/resgate1.webp'], cover: '/images/yuliaimg.webp', points: 10000,
+  },
+  {
+    id: 'jose', title: { en: 'Build your personal brand through a hair collection', pt: 'Construa sua marca pessoal por meio de uma coleção de cabelos' },
+    mentor: { name: 'José Almendral', focus: { en: 'Creative identity & personal brand', pt: 'Identidade criativa e marca pessoal' } },
+    eyebrow: { en: 'Build Your Personal Brand Through a Hair Collection · José Almendral', pt: 'Construa sua marca pessoal com uma coleção · José Almendral' },
+    location: 'Poland', country: 'Poland', category: 'education',
+    date: { en: 'To be decided', pt: 'A definir' },
+    description: { en: 'Learn how to create a hair collection that expresses your creative identity. José Almendral will guide you from the initial concept to presenting your work in a way that reflects who you are as a hair professional.', pt: 'Aprenda a criar uma coleção de cabelos que expresse sua identidade criativa. José Almendral vai guiar você do conceito inicial à apresentação do seu trabalho de uma forma que reflita quem você é como profissional da beleza.' },
+    included: [{ en: 'Led by José Almendral, co-founder of @xpresioncreativos, winner of eight AIPP Awards, three Fígaro Awards and ‘Best International of the Year’ at the International Hairdressing Awards.', pt: 'Conduzido por José Almendral, cofundador da @xpresioncreativos, vencedor de oito AIPP Awards, três Fígaro Awards e do prêmio ‘Best International of the Year’ no International Hairdressing Awards.' }],
+    images: ['/images/jose.webp'], cover: '/images/jose.webp', points: 10000,
+  },
   {
     id: 'dieslley', title: { en: 'Two days. A whole new perspective.', pt: 'Dois dias. Uma nova perspectiva.' },
     eyebrow: { en: 'Masterclass with Dieslley Braz', pt: 'Masterclass com Dieslley Braz' },
@@ -107,6 +129,7 @@ export const experiences: Experience[] = [
   },
 ];
 
+export const featuredMentors = experiences.filter(experience => experience.mentor);
 export const featuredExperiences = ['hair-lab', 'marcos', 'candlelight', 'durim']
   .map(id => experiences.find(experience => experience.id === id)!);
 export { assets };

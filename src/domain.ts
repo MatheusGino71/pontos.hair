@@ -25,10 +25,10 @@ export function placesLeft(state: ClubState, rewardId: string, capacity: number)
 }
 export function requestRedemption(state: ClubState, memberId: string, reward: { id: string; points?: number; capacity?: number }, id: string, date: string): ClubState {
   if (!state.members.some(m => m.id === memberId)) throw new Error('member');
-  if (!reward.points || !reward.capacity) throw new Error('unavailable');
+  if (!reward.points || (reward.capacity !== undefined && reward.capacity < 1)) throw new Error('unavailable');
   if (state.redemptions.some(r => r.memberId === memberId && r.rewardId === reward.id && ['pending', 'approved'].includes(r.status))) throw new Error('duplicate');
   if (wallet(state, memberId).available < reward.points) throw new Error('balance');
-  if (placesLeft(state, reward.id, reward.capacity) < 1) throw new Error('capacity');
+  if (reward.capacity !== undefined && placesLeft(state, reward.id, reward.capacity) < 1) throw new Error('capacity');
   return { ...state, redemptions: [...state.redemptions, { id, memberId, rewardId: reward.id, cost: reward.points, status: 'pending', date }] };
 }
 export function transitionRedemption(state: ClubState, id: string, status: Exclude<RedemptionStatus, 'pending'>): ClubState {

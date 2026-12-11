@@ -190,5 +190,29 @@
     "output": "/images/candlelight-landscape.webp",
     "width": 2400,
     "height": 1792
+  },
+  {
+    "source": "yuliaimg.jpeg",
+    "output": "/images/yuliaimg.webp",
+    "width": 1817,
+    "height": 2272
+  },
+  {
+    "source": "jose.jpeg",
+    "output": "/images/jose.webp",
+    "width": 3240,
+    "height": 4320
+  },
+  {
+    "source": "resgate1.jpeg",
+    "output": "/images/resgate1.webp",
+    "width": 3240,
+    "height": 4092
+  },
+  {
+    "source": "bnt.jpeg",
+    "output": "/images/bnt.webp",
+    "width": 1087,
+    "height": 1446
   }
 ]
