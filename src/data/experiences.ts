@@ -16,10 +16,10 @@ export interface Experience {
   date?: Bilingual;
   images: string[];
   cover: string;
+  detailCover?: string;
   points?: number;
   capacity?: number;
   artwork?: boolean;
-  mentor?: { name: string; focus: Bilingual };
 }
 export const countries = ['Poland', 'Czechia', 'Slovakia', 'Lithuania', 'Latvia', 'Estonia'];
 export const countryLabels: Record<string, Bilingual> = {
@@ -37,7 +37,6 @@ export const categoryLabels: Record<Category, Bilingual> = {
 export const experiences: Experience[] = [
   {
     id: 'yulia', title: { en: 'Colour mentoring with Yulia Litvinova', pt: 'Mentoria de coloração com Yulia Litvinova' },
-    mentor: { name: 'Yulia Litvinova', focus: { en: 'Colour & technique', pt: 'Coloração e técnica' } },
     eyebrow: { en: 'Colour Mentoring with Yulia Litvinova', pt: 'Mentoria de coloração com Yulia Litvinova' },
     location: 'Poland', country: 'Poland', category: 'education',
     date: { en: 'To be decided', pt: 'A definir' },
@@ -47,13 +46,12 @@ export const experiences: Experience[] = [
   },
   {
     id: 'jose', title: { en: 'Build your personal brand through a hair collection', pt: 'Construa sua marca pessoal por meio de uma coleção de cabelos' },
-    mentor: { name: 'José Almendral', focus: { en: 'Creative identity & personal brand', pt: 'Identidade criativa e marca pessoal' } },
     eyebrow: { en: 'Build Your Personal Brand Through a Hair Collection · José Almendral', pt: 'Construa sua marca pessoal com uma coleção · José Almendral' },
     location: 'Poland', country: 'Poland', category: 'education',
     date: { en: 'To be decided', pt: 'A definir' },
     description: { en: 'Learn how to create a hair collection that expresses your creative identity. José Almendral will guide you from the initial concept to presenting your work in a way that reflects who you are as a hair professional.', pt: 'Aprenda a criar uma coleção de cabelos que expresse sua identidade criativa. José Almendral vai guiar você do conceito inicial à apresentação do seu trabalho de uma forma que reflita quem você é como profissional da beleza.' },
     included: [{ en: 'Led by José Almendral, co-founder of @xpresioncreativos, winner of eight AIPP Awards, three Fígaro Awards and ‘Best International of the Year’ at the International Hairdressing Awards.', pt: 'Conduzido por José Almendral, cofundador da @xpresioncreativos, vencedor de oito AIPP Awards, três Fígaro Awards e do prêmio ‘Best International of the Year’ no International Hairdressing Awards.' }],
-    images: ['/images/jose.webp'], cover: '/images/jose.webp', points: 10000,
+    images: ['/images/jose.webp', '/images/bnt.webp'], cover: '/images/bnt.webp', detailCover: '/images/jose.webp', points: 10000,
   },
   {
     id: 'dieslley', title: { en: 'Two days. A whole new perspective.', pt: 'Dois dias. Uma nova perspectiva.' },
@@ -129,7 +127,6 @@ export const experiences: Experience[] = [
   },
 ];
 
-export const featuredMentors = experiences.filter(experience => experience.mentor);
-export const featuredExperiences = ['hair-lab', 'marcos', 'candlelight', 'durim']
+export const featuredExperiences = ['hair-lab', 'yulia', 'candlelight', 'jose']
   .map(id => experiences.find(experience => experience.id === id)!);
 export { assets };
